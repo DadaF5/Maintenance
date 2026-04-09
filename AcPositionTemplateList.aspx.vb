@@ -639,13 +639,13 @@ Partial Class MRO2_Setup_Aircraft_AcPositionTemplateList
     Private Sub ShowModal(ByVal id As String)
         ScriptManager.RegisterStartupScript(up1, up1.GetType(),
             "show_" & id & "_" & Guid.NewGuid().ToString("N"),
-            "$('#" & id & "').modal('show');", True)
+            "if(window.jQuery){jQuery('#" & id & "').modal('show');}", True)
     End Sub
 
     Private Sub HideModal(ByVal id As String)
         ScriptManager.RegisterStartupScript(up1, up1.GetType(),
             "hide_" & id & "_" & Guid.NewGuid().ToString("N"),
-            "$('#" & id & "').modal('hide');", True)
+            "if(window.jQuery){jQuery('#" & id & "').modal('hide');}", True)
     End Sub
 
     Private Sub ShowToast(ByVal message As String, ByVal kind As String)

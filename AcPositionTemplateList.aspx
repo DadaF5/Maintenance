@@ -17,7 +17,7 @@
 
 <asp:Content ID="cHead" ContentPlaceHolderID="HeadContent" runat="server">
     <link rel="stylesheet"
-          href="<%= ResolveUrl("~/AdminLTE-3.2.0/style.min.css") %>" />
+          href="<%= ResolveUrl("~/AdminLTE-3.2.0/themes/default/style.min.css") %>" />
     <style>
         .jstree-default .jstree-anchor {
             font-size: .84rem; height: 28px; line-height: 28px; padding-right: 8px;
@@ -318,6 +318,8 @@
 })();
 
 function pageInit() {
+    var jq = window.jQuery;
+    if (!jq) { return; }
 
     // ── Resolved server IDs ───────────────────────────────
     var _hfNodeId     = '#<%= hfNodeId.ClientID %>';
@@ -334,13 +336,13 @@ function pageInit() {
     function buildTree(acTypeId) {
         if (!acTypeId) { return; }
         _acTypeId = acTypeId;
-        $('#treeLoading').show();
+        jq('#treeLoading').show();
 
-        if ($.jstree.reference('#posTree')) {
-            $('#posTree').jstree('destroy');
+        if (jq.jstree.reference('#posTree')) {
+            jq('#posTree').jstree('destroy');
         }
 
-        $('#posTree').jstree({
+        jq('#posTree').jstree({
             core: {
                 data: {
                     url: _treeUrl + '?AcTypeId=' + acTypeId,
@@ -356,13 +358,13 @@ function pageInit() {
             }
         })
         .on('load_node_failed.jstree', function() {
-            $('#treeLoading')
+            jq('#treeLoading')
                 .removeClass('text-muted')
                 .addClass('text-danger')
                 .text('Impossible de charger l arborescence.');
         })
         .on('ready.jstree', function() {
-            $('#treeLoading').hide();
+            jq('#treeLoading').hide();
         });
     }
 
@@ -380,64 +382,64 @@ function pageInit() {
     }
 
     // ── Node action handlers — delegated so they work after jsTree renders ──
-    $(document).on('click', '.btn-edit-node', function(e) {
+    jq(document).on('click', '.btn-edit-node', function(e) {
         e.stopPropagation();
         e.preventDefault();
-        dispatch('edit', $(this).data('id'), '', '', '', '');
+        dispatch('edit', jq(this).data('id'), '', '', '', '');
     });
-    $(document).on('click', '.btn-toggle-node', function(e) {
+    jq(document).on('click', '.btn-toggle-node', function(e) {
         e.stopPropagation();
         e.preventDefault();
         if (!confirm('Confirmer le changement de statut ?')) return;
-        dispatch('toggle', $(this).data('id'), '', '', '', '');
+        dispatch('toggle', jq(this).data('id'), '', '', '', '');
     });
-    $(document).on('click', '.btn-add-child', function(e) {
+    jq(document).on('click', '.btn-add-child', function(e) {
         e.stopPropagation();
         e.preventDefault();
         dispatch('addchild',
             '',
-            $(this).data('parentid'),
-            $(this).data('level'),
-            $(this).data('parentcode'),
+            jq(this).data('parentid'),
+            jq(this).data('level'),
+            jq(this).data('parentcode'),
             '');
     });
-    $(document).on('click', '.pn-badge', function(e) {
+    jq(document).on('click', '.pn-badge', function(e) {
         e.stopPropagation();
         e.preventDefault();
-        dispatch('openpn', '', '', '', '', $(this).data('pnslot'));
+        dispatch('openpn', '', '', '', '', jq(this).data('pnslot'));
     });
 
     // ── Expand / Collapse ─────────────────────────────────
     function bindTreeUiHandlers() {
         var _st;
 
-        $(document)
+        jq(document)
             .off('click.acpt', '#btnExpandAll')
             .on('click.acpt', '#btnExpandAll', function() {
-                $('#posTree').jstree('open_all');
+                jq('#posTree').jstree('open_all');
             });
 
-        $(document)
+        jq(document)
             .off('click.acpt', '#btnCollapseAll')
             .on('click.acpt', '#btnCollapseAll', function() {
-                $('#posTree').jstree('close_all');
+                jq('#posTree').jstree('close_all');
             });
 
-        $(document)
+        jq(document)
             .off('keyup.acpt', '#treeSearch')
             .on('keyup.acpt', '#treeSearch', function() {
                 clearTimeout(_st);
-                var q = $(this).val();
+                var q = jq(this).val();
                 _st = setTimeout(function() {
-                    $('#posTree').jstree('search', q);
+                    jq('#posTree').jstree('search', q);
                 }, 300);
             });
 
-        $(document)
+        jq(document)
             .off('click.acpt', '#btnClearSearch')
             .on('click.acpt', '#btnClearSearch', function() {
-                $('#treeSearch').val('');
-                $('#posTree').jstree('clear_search');
+                jq('#treeSearch').val('');
+                jq('#posTree').jstree('clear_search');
             });
     }
 
@@ -466,7 +468,7 @@ function pageInit() {
     }
 
     // ── Init ──────────────────────────────────────────────
-    $(function() {
+    jq(function() {
         bindTreeUiHandlers();
         if (_acTypeId) buildTree(_acTypeId);
     });
